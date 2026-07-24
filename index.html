@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Cyberdeck Android - Guía de Instalación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        header h1 {
+            font-size: 3em;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: #f0f0f0;
+        }
+
+        .section {
+            background: rgba(26, 26, 46, 0.6);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+
+        .code-box {
+            background: #0d0d0d;
+            border: 1px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-box code {
+            font-family: 'Courier New', Courier, monospace;
+            color: #00ff00;
+            font-size: 1em;
+            line-height: 1.8;
+            display: block;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .copy-btn.copied {
+            background: #00ff00;
+            color: #000;
+        }
+
+        .warning {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning strong {
+            color: #ffc107;
+        }
+
+        .success {
+            background: rgba(0, 255, 0, 0.1);
+            border-left: 4px solid #00ff00;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success strong {
+            color: #00ff00;
+        }
+
+        .tip {
+            background: rgba(102, 126, 234, 0.1);
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .tip strong {
+            color: #667eea;
+        }
+
+        .shortcuts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .shortcut-card {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #667eea;
+            text-align: center;
+        }
+
+        .shortcut-card kbd {
+            background: #667eea;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 2px solid #667eea;
+            color: #888;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Cyberdeck Android</h1>
+            <p>Convierte tu teléfono en un Linux gráfico con i3wm</p>
+            <div style="margin-top: 20px;">
+                <span class="badge">Termux</span>
+                <span class="badge">i3wm</span>
+                <span class="badge">Debian</span>
+                <span class="badge">100% Gratis</span>
+            </div>
+        </header>
+
+        <div class="section">
+            <h2> Instalación Rápida (Un solo comando)</h2>
+            <p>Sigue estos pasos y en 10-15 minutos tendrás tu Cyberdeck listo:</p>
+            
+            <h3>1. Instala las apps necesarias</h3>
+            <ul>
+                <li><strong>Termux:</strong> Descarga desde <a href="https://f-droid.org/packages/com.termux/" style="color: #667eea;">F-Droid</a> (NO uses Play Store)</li>
+                <li><strong>Termux:X11:</strong> Descarga desde <a href="https://github.com/termux/termux-x11/releases" style="color: #667eea;">GitHub</a> (instala el APK)</li>
+            </ul>
+
+            <h3>2. Ejecuta el instalador automático</h3>
+            <p>Abre Termux y pega este comando:</p>
+            <div class="code-box">
+                <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                <code>curl -sL https://raw.githubusercontent.com/nautilo/cyberdeck-installer/main/install.sh | bash</code>
+            </div>
+
+            <div class="warning">
+                <strong>⏱️ Tiempo estimado:</strong> 10-15 minutos. El script descargará e instalará todo automáticamente.
+            </div>
+
+            <h3>3. ¡Listo! Usa tu Cyberdeck</h3>
+            <p>Cuando termine la instalación:</p>
+            <ol>
+                <li>Escribe: <code>cyber</code></li>
+                <li>Abre la app <strong>Termux:X11</strong></li>
+                <li>¡Disfruta tu Linux gráfico!</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>⌨️ Atajos de Teclado</h2>
+            <p>En i3wm todo se controla con el teclado. Tu tecla <strong>Mod</strong> es <strong>Alt</strong>:</p>
+            
+            <div class="shortcuts-grid">
+                <div class="shortcut-card">
+                    <kbd>Alt + Enter</kbd>
+                    <p>Abrir terminal</p>
+                </div>
+                <div class="shortcut-card">
+                    <kbd>Alt + D</kbd>
+                    <p>Menú de apps</p>
+                </div>
+                <div class="shortcut-card">
+                    <kbd>Alt + Shift + Q</kbd>
+                    <p>Cerrar ventana</p>
+                </div>
+                <div class="shortcut-card">
+                    <kbd>Alt + F</kbd>
+                    <p>Pantalla completa</p>
+                </div>
+                <div class="shortcut-card">
+                    <kbd>Alt + 1/2/3</kbd>
+                    <p>Cambiar escritorio</p>
+                </div>
+                <div class="shortcut-card">
+                    <kbd>Alt + Shift + E</kbd>
+                    <p>Salir de i3</p>
+                </div>
+            </div>
+
+            <div class="tip">
+                <strong>💡 Tip:</strong> En Termux:X11, toca la pantalla para activar el teclado virtual o conecta un teclado físico por Bluetooth/USB.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎨 Personalización</h2>
+            
+            <h3>Cambiar fondo de pantalla</h3>
+            <div class="code-box">
+                <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                <code>nitrogen</code>
+            </div>
+            <p>Descarga wallpapers de: <a href="https://wallhaven.cc" style="color: #667eea;">Wallhaven</a></p>
+
+            <h3>Instalar más programas</h3>
+            <div class="code-box">
+                <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                <code>sudo apt install code geany htop neofetch git python3 vim ranger</code>
+            </div>
+
+            <h3>Editar configuración de i3</h3>
+            <div class="code-box">
+                <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                <code>nano ~/.config/i3/config</code>
+            </div>
+            <p>Después de editar, recarga con: <kbd>Alt + Shift + R</kbd></p>
+
+            <h3>Cambiar colores del tema</h3>
+            <p>Edita <code>~/.config/i3/config</code> y busca la sección <code>bar { colors { ... } }</code>. Los colores están en formato hexadecimal (#282c34, #61afef, etc.).</p>
+        </div>
+
+        <div class="section">
+            <h2>🔧 Solución de Problemas</h2>
+            
+            <h3>❌ Veo una "X" gigante en pantalla</h3>
+            <p><strong>Solución:</strong> Revisa los logs:</p>
+            <div class="code-box">
+                <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                <code>cat ~/x11.log
+cat ~/i3.log</code>
+            </div>
+
+            <h3>❌ La instalación se detuvo con error</h3>
+            <p><strong>Solución:</strong> Ejecuta de nuevo el instalador, generalmente se soluciona solo:</p>
+            <div class="code-box">
+                <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                <code>curl -sL https://raw.githubusercontent.com/nautilo/cyberdeck-installer/main/install.sh | bash</code>
+            </div>
+
+            <h3> No puedo detener el Cyberdeck</h3>
+            <p><strong>Solución:</strong> Usa el comando:</p>
+            <div class="code-box">
+                <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                <code>matar-cyber</code>
+            </div>
+
+            <h3>❌ Los procesos se cierran solos</h3>
+            <p><strong>Solución:</strong> Asegúrate de tener instaladas las apps desde F-Droid/GitHub, NO desde Play Store.</p>
+        </div>
+
+        <div class="section">
+            <h2>📚 Comandos Útiles</h2>
+            <ul>
+                <li><code>cyber</code> - Iniciar el Cyberdeck</li>
+                <li><code>matar-cyber</code> - Detener todo</li>
+                <li><code>neofetch</code> - Ver info del sistema</li>
+                <li><code>htop</code> - Monitor de recursos</li>
+                <li><code>sudo apt update && sudo apt upgrade</code> - Actualizar Debian</li>
+            </ul>
+        </div>
+
+        <div class="success">
+            <strong>✅ ¿Todo funciona?</strong> ¡Perfecto! Ahora tienes un Linux completo en tu bolsillo. 
+            <br><br>
+            <strong>📖 Recursos adicionales:</strong>
+            <ul style="margin-top: 10px;">
+                <li>Documentación de i3: <a href="https://i3wm.org/docs/userguide.html" style="color: #00ff00;">https://i3wm.org/docs</a></li>
+                <li>Repositorio del instalador: <a href="https://github.com/nautilo/cyberdeck-installer" style="color: #00ff00;">GitHub</a></li>
+            </ul>
+        </div>
+
+        <footer>
+            <p>🚀 <strong>Cyberdeck Android Installer</strong></p>
+            <p>Creado por <strong>@nautilo</strong> | Código en <a href="https://github.com/nautilo/cyberdeck-installer" style="color: #667eea;">GitHub</a></p>
+            <p style="margin-top: 20px; font-size: 0.9em;">
+                ¿Problemas? Revisa los logs en <code>~/x11.log</code> y <code>~/i3.log</code>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        function copyCode(button) {
+            const codeBox = button.parentElement;
+            const code = codeBox.querySelector('code').textContent;
+            
+            navigator.clipboard.writeText(code).then(() => {
+                button.textContent = '¡Copiado!';
+                button.classList.add('copied');
+                
+                setTimeout(() => {
+                    button.textContent = 'Copiar';
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Error al copiar:', err);
+                button.textContent = 'Error';
+            });
+        }
+    </script>
+</body>
+  </html>
